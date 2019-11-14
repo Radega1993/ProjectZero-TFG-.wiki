@@ -56,6 +56,7 @@ echo '1' > /proc/sys/net/bridge/bridge-nf-call-iptables
 ```
 
 Deshabilitamos swap
+
 comentar la última línea la última línea
 ``` bash
 swapoff -a
