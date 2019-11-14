@@ -187,3 +187,48 @@ Los añadimos:
 10.0.2.101 Worker1
 10.0.2.102 Worker2
 ```
+
+Deshabilitamos SELinux
+``` bash
+setenforce 0
+sed -i --follow-symlinks 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/sysconfig/selinux
+```
+
+Abrimos los puertos necesarios y habilitamos el módulo br_netfilter
+``` bash
+firewall-cmd --permanent --add-port=6443/tcp
+firewall-cmd --permanent --add-port=2379-2380/tcp
+firewall-cmd --permanent --add-port=10250/tcp
+firewall-cmd --permanent --add-port=10251/tcp
+firewall-cmd --permanent --add-port=10252/tcp
+firewall-cmd --permanent --add-port=10255/tcp
+firewall-cmd --reload
+modprobe br_netfilter
+echo '1' > /proc/sys/net/bridge/bridge-nf-call-iptables
+```
+## Instalamos Docker y kubernetes
+Los paquetes de Kubernetes no estan disponibles por defecto en los repositorios de Centos7 por eso utilizaremos el siguiente comando:
+``` bash
+cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+> [kubernetes]
+> name=Kubernetes
+> baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+> enabled=1
+> gpgcheck=1
+> repo_gpgcheck=1
+> gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg
+>         https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+> EOF
+```  
+Instalamos kubernetes y docker
+``` bash
+yum install kubeadm docker -y
+```
+
+Iniciamos y habilitamos los servicios kubectl y Docker
+``` bash
+systemctl restart docker && systemctl enable docker
+systemctl  restart kubelet && systemctl enable kubelet
+```
+
+Finalmente ponemos el comando que nos dio el master
