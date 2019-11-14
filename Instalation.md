@@ -2,10 +2,13 @@ Primero de todo, vamos a instalar el cluster de 3 maquinas virtuales centos 7.
 
 ## Prerequisitos
 minimo 3 MV
+
 1 Master y 2 Workers
 
 Master (minimo)
+
 2 cores
+
 4GB de RAM
 
 
