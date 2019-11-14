@@ -15,9 +15,14 @@ vi /etc/sysconfig/network-scripts/ifcfg-enp0s3
 Editamos el fichero para añadir la siguientes lineas:
 ``` bash
 ONBOOT=yes
-IPADDR=192.168.181
+IPADDR=192.168.181.100
 PREIX=24
 GATEWAY=192.168.10.1
 DNS1=8.8.8.8
 DNS2=8.8.4.4
+```
+
+Reiniciamos el sevicio de network
+``` bash
+systemctl restart network.service
 ```
