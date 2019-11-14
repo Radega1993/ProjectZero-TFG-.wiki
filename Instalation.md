@@ -14,6 +14,7 @@ vi /etc/sysconfig/network-scripts/ifcfg-enp0s3
 
 Editamos el fichero para añadir la siguientes lineas:
 ``` bash
+BOOTPROTO=static
 ONBOOT=yes
 IPADDR=192.168.181.100
 PREIX=24
