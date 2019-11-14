@@ -115,7 +115,7 @@ kubeadm init --pod-network-cidr=10.0.2.0/24
 ```
 
 El resultado sera lo sigiente:
-
+![Result](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/clusterResult.png)
 
 De aqui nos interesan 3 cosas.
  - La primera, el Succesfully 
