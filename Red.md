@@ -1,5 +1,5 @@
 ## Diagrama de red
 
-Diagrama basicop de red con el master y los workers con su hostname y ip
+Diagrama básico de red con el Master y los Workers con su Hostname y IP
 
 ![Diagram1](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/clusterV1.png)
