@@ -31,6 +31,12 @@ systemctl restart network.service
 ```
 
 # Configurar cluster
+
+Definimos el nombre del host a "Master"
+``` bash
+hostnamectl set-hostname 'Master'
+```
+
 Añadir los nodos al /etc/hosts para que se vean entre ellas:
 ``` bash
 vi /etc/hosts
