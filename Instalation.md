@@ -108,3 +108,34 @@ systemctl restart docker && systemctl enable docker
 systemctl  restart kubelet && systemctl enable kubelet
 ```
 
+## Iniciamos Kubernetes master
+para iniciar ejecutamos:
+``` bash
+kubeadm init
+```
+
+el resultado sera lo sigiente:
+//añadir imagen
+
+De aqui nos interesan 3 cosas.
+ - La primera, el Succesfully 
+ - La segunda, los comandos que nos indica
+ - La tercera, el comando para añadir workers
+
+Tal y como nos dice, para usar Kubernetes tenemos que lanzar los siguientes comandos.
+``` bash
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
+Podemos comprobar el funcionamiento del cluster con comandos simples como:
+``` bash
+kubectl get nodes
+kubectl get pods -all-namespaces
+```
+
+A continuación, desplegamos la red de [flannel](https://github.com/coreos/flannel) en el clúster de kubernetes con:
+``` bash
+kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+```
+esto lo hacemos para que se encargue ejecuta un pequeño agente binario llamado flanneld en cada host, y se responsabiliza de asignar una concesión de subred a cada host desde un espacio de direcciones preconfigurado más grande. Flannel usa la API de Kubernetes o etcd directamente para almacenar la configuración de red, las subredes asignadas y cualquier dato auxiliar (como la IP pública del host).
