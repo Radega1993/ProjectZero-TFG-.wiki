@@ -30,3 +30,34 @@ Reiniciamos el sevicio de network
 systemctl restart network.service
 ```
 
+# Configurar cluster
+Añadir los nodos al /etc/hosts para que se vean entre ellas:
+``` bash
+vi /etc/hosts
+```
+
+Los añadimos:
+``` bash
+10.0.2.100 Master
+10.0.2.101 Worker1
+10.0.2.102 Worker2
+```
+
+Deshabilitamos SELinux
+``` bash
+setenforce 0
+sed -i --follow-symlinks 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/sysconfig/selinux
+```
+
+Habilitamos el módulo br_netfilter
+``` bash
+modprobe br_netfilter
+echo '1' > /proc/sys/net/bridge/bridge-nf-call-iptables
+```
+
+Deshabilitamos swap
+comentar la última línea la última línea
+``` bash
+swapoff -a
+vi /etc/fstab
+```
