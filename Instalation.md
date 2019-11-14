@@ -111,7 +111,7 @@ systemctl  restart kubelet && systemctl enable kubelet
 ## Iniciamos Kubernetes master
 para iniciar ejecutamos:
 ``` bash
-kubeadm init
+kubeadm init --pod-network-cidr=10.0.2.0/24
 ```
 
 El resultado sera lo sigiente:
