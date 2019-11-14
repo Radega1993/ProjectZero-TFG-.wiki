@@ -114,8 +114,8 @@ para iniciar ejecutamos:
 kubeadm init
 ```
 
-el resultado sera lo sigiente:
-//añadir imagen
+El resultado sera lo sigiente:
+![Result](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/cluster.png)
 
 De aqui nos interesan 3 cosas.
  - La primera, el Succesfully 
