@@ -2,4 +2,22 @@ Primero de todo, vamos a instalar el cluster de 3 maquinas virtuales centos 7.
 
 1 master y 2 workers
 
- 
+ ## Configuracion del master
+
+Primero vamos a configurar la red
+
+Para ello definimos la ip estática y las demas configuraciones:
+
+``` bash
+vi /etc/sysconfig/network-scripts/ifcfg-enp0s3
+```
+
+Editamos el fichero para añadir la siguientes lineas:
+``` bash
+ONBOOT=yes
+IPADDR=192.168.181
+PREIX=24
+GATEWAY=192.168.10.1
+DNS1=8.8.8.8
+DNS2=8.8.4.4
+```
