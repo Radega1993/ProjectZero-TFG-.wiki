@@ -206,6 +206,15 @@ firewall-cmd --reload
 modprobe br_netfilter
 echo '1' > /proc/sys/net/bridge/bridge-nf-call-iptables
 ```
+
+Deshabilitamos swap
+
+comentar la última línea la última línea
+``` bash
+swapoff -a
+vi /etc/fstab
+```
+
 ## Instalamos Docker y kubernetes
 Los paquetes de Kubernetes no estan disponibles por defecto en los repositorios de Centos7 por eso utilizaremos el siguiente comando:
 ``` bash
