@@ -139,3 +139,51 @@ A continuación, desplegamos la red de [flannel](https://github.com/coreos/flann
 kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
 ```
 esto lo hacemos para que se encargue ejecuta un pequeño agente binario llamado flanneld en cada host, y se responsabiliza de asignar una concesión de subred a cada host desde un espacio de direcciones preconfigurado más grande. Flannel usa la API de Kubernetes o etcd directamente para almacenar la configuración de red, las subredes asignadas y cualquier dato auxiliar (como la IP pública del host).
+
+
+## Configuracion de los workers
+
+ ### Configurar red
+
+Primero vamos a configurar la red
+
+Para ello definimos la ip estática y las demas configuraciones:
+
+``` bash
+vi /etc/sysconfig/network-scripts/ifcfg-enp0s3
+```
+
+Editamos el fichero para añadir la siguientes lineas con las ips de cada uno:
+``` bash
+BOOTPROTO=static
+ONBOOT=yes
+IPADDR=10.0.2.101
+PREFIX=24
+GATEWAY=10.0.2.2
+DNS1=8.8.8.8
+DNS2=8.8.4.4
+```
+
+Reiniciamos el sevicio de network
+``` bash
+systemctl restart network.service
+```
+
+# Configurar cluster
+
+Definimos el nombre del host a "WorkerX" donde  es elñ numero del worker
+``` bash
+hostnamectl set-hostname 'WorkerX'
+```
+
+Añadir los nodos al /etc/hosts para que se vean entre ellas:
+``` bash
+vi /etc/hosts
+```
+
+Los añadimos:
+``` bash
+10.0.2.100 Master
+10.0.2.101 Worker1
+10.0.2.102 Worker2
+```
