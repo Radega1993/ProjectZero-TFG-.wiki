@@ -40,7 +40,7 @@ Reiniciamos el sevicio de network
 systemctl restart network.service
 ```
 
-# Configurar cluster
+### Configurar cluster
 
 Definimos el nombre del host a "Master"
 ``` bash
@@ -172,7 +172,7 @@ Reiniciamos el sevicio de network
 systemctl restart network.service
 ```
 
-# Configurar cluster
+### Configurar cluster
 
 Definimos el nombre del host a "WorkerX" donde  es elñ numero del worker
 ``` bash
