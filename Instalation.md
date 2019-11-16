@@ -1,30 +1,30 @@
-Primero de todo, vamos a instalar el cluster de 3 maquinas virtuales centos 7.
+Primero de todo, vamos a instalar el cluster de 3 máquinas virtuales centos 7.
 
 ## Prerequisitos
-minimo 3 MV
+mínimo 3 MV
 
 1 Master y 2 Workers
 
-Master (minimo)
+Master (mínimo)
 
 2 cores
 
 4GB de RAM
 
 
- ## Configuracion del master
+ ## Configuración del Master
 
  ### Configurar red
 
 Primero vamos a configurar la red
 
-Para ello definimos la ip estática y las demas configuraciones:
+Para ello definimos la IP estática y las demás configuraciones:
 
 ``` bash
 vi /etc/sysconfig/network-scripts/ifcfg-enp0s3
 ```
 
-Editamos el fichero para añadir la siguientes lineas:
+Editamos el fichero para añadir las siguientes líneas:
 ``` bash
 BOOTPROTO=static
 ONBOOT=yes
@@ -35,7 +35,7 @@ DNS1=8.8.8.8
 DNS2=8.8.4.4
 ```
 
-Reiniciamos el sevicio de network
+Reiniciamos el servicio de network
 ``` bash
 systemctl restart network.service
 ```
@@ -80,14 +80,14 @@ echo '1' > /proc/sys/net/bridge/bridge-nf-call-iptables
 
 Deshabilitamos swap
 
-comentar la última línea la última línea
+Comentar la última línea.
 ``` bash
 swapoff -a
 vi /etc/fstab
 ```
 
 ## Instalamos Docker y kubernetes
-Los paquetes de Kubernetes no estan disponibles por defecto en los repositorios de Centos7 por eso utilizaremos el siguiente comando:
+Los paquetes de Kubernetes no están disponibles por defecto en los repositorios de Centos7 por eso utilizaremos el siguiente comando:
 ``` bash
 cat <<EOF > /etc/yum.repos.d/kubernetes.repo
 > [kubernetes]
@@ -112,15 +112,15 @@ systemctl  restart kubelet && systemctl enable kubelet
 ```
 
 ## Iniciamos Kubernetes master
-para iniciar ejecutamos:
+Para iniciar ejecutamos:
 ``` bash
 kubeadm init --pod-network-cidr=10.0.2.0/24
 ```
 
-El resultado sera lo sigiente:
+El resultado será lo sigiente:
 ![Result](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/clusterResult.png)
 
-De aqui nos interesan 3 cosas.
+De aquí nos interesan 3 cosas.
  - La primera, el Succesfully 
  - La segunda, los comandos que nos indica
  - La tercera, el comando para añadir workers
@@ -141,22 +141,22 @@ A continuación, desplegamos la red de [flannel](https://github.com/coreos/flann
 ``` bash
 kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
 ```
-esto lo hacemos para que se encargue ejecuta un pequeño agente binario llamado flanneld en cada host, y se responsabiliza de asignar una concesión de subred a cada host desde un espacio de direcciones preconfigurado más grande. Flannel usa la API de Kubernetes o etcd directamente para almacenar la configuración de red, las subredes asignadas y cualquier dato auxiliar (como la IP pública del host).
+Esto lo hacemos para que se encargue de las redes. Ejecuta un pequeño agente binario llamado flanneld en cada host, y se responsabiliza de asignar una concesión de subred a cada host desde un espacio de direcciones preconfigurado más grande. Flannel usa la API de Kubernetes o etcd directamente para almacenar la configuración de red, las subredes asignadas y cualquier dato auxiliar (como la IP pública del host).
 
 
-## Configuracion de los workers
+## Configuración de los Workers
 
  ### Configurar red
 
 Primero vamos a configurar la red
 
-Para ello definimos la ip estática y las demas configuraciones:
+Para ello definimos la IP clúster estática y las demás configuraciones:
 
 ``` bash
 vi /etc/sysconfig/network-scripts/ifcfg-enp0s3
 ```
 
-Editamos el fichero para añadir la siguientes lineas con las ips de cada uno:
+Editamos el fichero para añadir las siguientes líneas con las IPs de cada uno:
 ``` bash
 BOOTPROTO=static
 ONBOOT=yes
@@ -167,14 +167,14 @@ DNS1=8.8.8.8
 DNS2=8.8.4.4
 ```
 
-Reiniciamos el sevicio de network
+Reiniciamos el servicio de network
 ``` bash
 systemctl restart network.service
 ```
 
-### Configurar cluster
+### Configurar clúster
 
-Definimos el nombre del host a "WorkerX" donde  es elñ numero del worker
+Definimos el nombre del host a "WorkerX" donde  es el número del worker
 ``` bash
 hostnamectl set-hostname 'WorkerX'
 ```
@@ -219,7 +219,7 @@ vi /etc/fstab
 ```
 
 ## Instalamos Docker y kubernetes
-Los paquetes de Kubernetes no estan disponibles por defecto en los repositorios de Centos7 por eso utilizaremos el siguiente comando:
+Los paquetes de Kubernetes no están disponibles por defecto en los repositorios de Centos7 por eso utilizaremos el siguiente comando:
 ``` bash
 cat <<EOF > /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
@@ -243,7 +243,7 @@ systemctl restart docker && systemctl enable docker
 systemctl  restart kubelet && systemctl enable kubelet
 ```
 
-Finalmente ponemos el comando que nos dio el master
+Finalmente ponemos el comando que nos dio el Master
 ``` bash
 kubeadm join 10.0.2.100:6443 --token px5pfl.0y6ilujrhy0g52tw \
 --discovery-token-ca-cert-hash sha256:f9a9708075e4069e72ee86b8a6d1f65e51377927bb5ef38a3878debb445e1b6a
