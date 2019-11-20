@@ -12,6 +12,8 @@
     - [Instalamos Docker y kubernetes](#my-second-title)
     - [Añadimos worker al cluster](#my-second-title)
 
+# Instalación
+
 Primero de todo, vamos a instalar el cluster de 3 máquinas virtuales centos 7.
 
 La configuración de red de virtualbox sera:
