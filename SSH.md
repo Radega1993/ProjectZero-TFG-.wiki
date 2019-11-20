@@ -2,6 +2,7 @@
 # Tabla de contenidos
 - [Configuración acceso al Máster por ssh](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#configuraci%C3%B3n-acceso-al-m%C3%A1ster-por-ssh)
   - [Como acceder](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#como-acceder)
+  - [Copiar ficheros](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#copiar-ficheros)
 # SSH
 
 ## Configuración acceso al Máster por ssh
@@ -22,4 +23,10 @@ Puerto invitado: 22 (puerto ssh)
 Accedemos creando un túnel de la siguiente manera:
 ``` bash
 ssh -p 2522 root@127.0.0.1
+```
+
+### Copiar ficheros
+Para copiar ficheros al cluster:
+``` bash
+scp -P 2522 file root@127.0.0.1:/path
 ```
