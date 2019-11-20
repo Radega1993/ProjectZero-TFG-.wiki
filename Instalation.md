@@ -250,6 +250,6 @@ systemctl  restart kubelet && systemctl enable kubelet
 
 Finalmente ponemos el comando que nos dio el Master
 ``` bash
-kubeadm join 10.0.2.4:6443 --token 4codi2.kpw4sw4zpfqf1308 \
-    --discovery-token-ca-cert-hash sha256:ec57fec3d2e331a573dc5cc39d50c684afd4a23f9d0f56d234b5b505ad668c3b
+kubeadm join 10.0.2.4:6443 --token ly24dy.iabi6ob7xtz344sf \
+    --discovery-token-ca-cert-hash sha256:2a71fa416a011f92cf2079cccf7f9d6ac6d3a855d542f06b81c699610b8c59bd
 ```
