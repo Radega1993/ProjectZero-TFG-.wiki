@@ -32,9 +32,9 @@ Editamos el fichero para añadir las siguientes líneas:
 ``` bash
 BOOTPROTO=static
 ONBOOT=yes
-IPADDR=10.0.2.100
+IPADDR=10.0.2.4
 PREFIX=24
-GATEWAY=10.0.2.2
+GATEWAY=10.0.2.1
 DNS1=8.8.8.8
 DNS2=8.8.4.4
 ```
@@ -58,9 +58,9 @@ vi /etc/hosts
 
 Los añadimos:
 ``` bash
-10.0.2.100 Master
-10.0.2.101 Worker1
-10.0.2.102 Worker2
+10.0.2.4 Master
+10.0.2.5 Worker1
+10.0.2.6 Worker2
 ```
 
 Deshabilitamos SELinux
@@ -164,9 +164,9 @@ Editamos el fichero para añadir las siguientes líneas con las IPs de cada uno:
 ``` bash
 BOOTPROTO=static
 ONBOOT=yes
-IPADDR=10.0.2.101
+IPADDR=10.0.2.5
 PREFIX=24
-GATEWAY=10.0.2.2
+GATEWAY=10.0.2.1
 DNS1=8.8.8.8
 DNS2=8.8.4.4
 ```
@@ -190,9 +190,9 @@ vi /etc/hosts
 
 Los añadimos:
 ``` bash
-10.0.2.100 Master
-10.0.2.101 Worker1
-10.0.2.102 Worker2
+10.0.2.4 Master
+10.0.2.5 Worker1
+10.0.2.6 Worker2
 ```
 
 Deshabilitamos SELinux
