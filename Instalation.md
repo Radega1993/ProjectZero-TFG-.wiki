@@ -1,7 +1,7 @@
 Primero de todo, vamos a instalar el cluster de 3 máquinas virtuales centos 7.
 
 La configuración de red de virtualbox sera:
-![VirtualBox network](images/redVB.png)
+![VirtualBox network](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/redVB.png)
 
 
 ## Prerequisitos
