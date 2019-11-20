@@ -1,3 +1,17 @@
+# Tabla de contenidos
+
+- [Prerequisitos](#my-first-title)
+- [Configuración del Master](#my-second-title)
+    - [Configurar red](#my-second-title)
+    - [Configurar cluster](#my-second-title)
+    - [Instalamos Docker y kubernetes](#my-second-title)
+    - [Iniciamos Kubernetes master](#my-second-title)
+- [Configuración de los Workers](#my-second-title)
+    - [Configurar red](#my-second-title)
+    - [Configurar cluster](#my-second-title)
+    - [Instalamos Docker y kubernetes](#my-second-title)
+    - [Añadimos worker al cluster](#my-second-title)
+
 Primero de todo, vamos a instalar el cluster de 3 máquinas virtuales centos 7.
 
 La configuración de red de virtualbox sera:
@@ -115,7 +129,7 @@ systemctl restart docker && systemctl enable docker
 systemctl  restart kubelet && systemctl enable kubelet
 ```
 
-## Iniciamos Kubernetes master
+### Iniciamos Kubernetes master
 Para iniciar ejecutamos:
 ``` bash
 kubeadm init --apiserver-advertise-address 10.0.2.4 --pod-network-cidr=10.0.2.0/24
@@ -247,7 +261,7 @@ Iniciamos y habilitamos los servicios kubectl y Docker
 systemctl restart docker && systemctl enable docker
 systemctl  restart kubelet && systemctl enable kubelet
 ```
-
+### Añadimos worker al cluster
 Finalmente ponemos el comando que nos dio el Master
 ``` bash
 kubeadm join 10.0.2.4:6443 --token ly24dy.iabi6ob7xtz344sf \
