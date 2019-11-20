@@ -1,7 +1,7 @@
 
 # Tabla de contenidos
-- [Configuración acceso al Máster por ssh](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#diagrama-de-red)
-  - [Como acceder](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#tabla-de-nodos)
+- [Configuración acceso al Máster por ssh](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#configuraci%C3%B3n-acceso-al-m%C3%A1ster-por-ssh)
+  - [Como acceder](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#como-acceder)
 # SSH
 
 ## Configuración acceso al Máster por ssh
