@@ -1,4 +1,8 @@
 
+# Tabla de contenidos
+- [Configuración acceso al Máster por ssh](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#diagrama-de-red)
+  - [Como acceder](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#tabla-de-nodos)
+# SSH
 
 ## Configuración acceso al Máster por ssh
 Para acceder al Máster por ssh tenemos que configurar el port forwarding de la red
@@ -14,7 +18,7 @@ Puerto anfitrion: 2522
 IP invitado: 10.0.2.4 (es la del máster)
 Puerto invitado: 22 (puerto ssh)
 
-## Como acceder
+### Como acceder
 Accedemos creando un túnel de la siguiente manera:
 ``` bash
 ssh -p 2522 root@127.0.0.1
