@@ -3,7 +3,9 @@
 - [Diagrama de red](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#diagrama-de-red)
     - [Tabla de nodos](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#tabla-de-nodos)
 
-# Diagrama de red
+# Red
+
+## Diagrama de red
 
 Diagrama básico de red con el Master y los Workers con su Hostname y IP
 
