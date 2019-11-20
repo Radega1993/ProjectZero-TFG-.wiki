@@ -19,3 +19,4 @@ Bienvenidos a la wiki del proyecto ProjectZero! -TFG-
 - [SSH](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#ssh)
   - [Configuración acceso al Máster por ssh](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#configuraci%C3%B3n-acceso-al-m%C3%A1ster-por-ssh)
     - [Como acceder](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#como-acceder)
+    - [Copiar ficheros](https://github.com/Radega1993/ProjectZero-TFG-/wiki/SSH#copiar-ficheros)
