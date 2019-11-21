@@ -9,7 +9,7 @@
     - [Ejecutar playbook](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#ejecutar-playbook)
 - [Configuración de los Workers](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configuraci%C3%B3n-del-workers)
     - [Configurar red](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configurar-red-1)
-    - [Configurar cluster](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configurar-cl%C3%BAster)
+    - [Configurar cluster](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configurar-cluster-1)
     - [Ejecutar los playbooks](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#ejecutar-los-playbooks)
 
 
