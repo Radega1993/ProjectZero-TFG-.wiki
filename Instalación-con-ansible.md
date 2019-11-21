@@ -4,13 +4,14 @@
 - [Configuración del Master](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configuraci%C3%B3n-del-master)
     - [Configurar red](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configurar-red)
     - [Configurar cluster](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configurar-cluster)
-    - [Instalamos Docker y kubernetes](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#instalamos-docker-y-kubernetes)
-    - [Iniciamos Kubernetes master](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#iniciamos-Kubernetes-master)
+    - [Intercambio de claves](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#intercambio-de-claves)
+    - [Instalar ansible](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#instalar-ansible)
+    - [Ejecutar playbook](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#ejecutar-playbook)
 - [Configuración de los Workers](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configuraci%C3%B3n-de-los-workers)
     - [Configurar red](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configurar-red-1)
-    - [Configurar cluster](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#configurar-cl%C3%BAster)
-    - [Instalamos Docker y kubernetes](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#instalamos-docker-y-kubernetes-1)
-    - [Añadimos worker al cluster](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#a%C3%B1adimos-worker-al-cluster)
+    - [Configurar cluster](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#configurar-cl%C3%BAster)
+    - [Ejecutar los playbooks](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalaci%C3%B3n-con-ansible#ejecutar-los-playbooks)
+
 
 
 # Instalación
@@ -68,7 +69,7 @@ Definimos el nombre del host a "Master"
 hostnamectl set-hostname 'Master'
 ```
 
-### intercambio de claves
+### Intercambio de claves
 
 ### Instalar ansible
 
