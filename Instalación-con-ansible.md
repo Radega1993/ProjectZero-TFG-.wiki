@@ -14,7 +14,7 @@
 
 
 
-# Instalación
+# Instalación con ansible
 
 Primero de todo, vamos a instalar el cluster de 3 máquinas virtuales centos 7.
 
