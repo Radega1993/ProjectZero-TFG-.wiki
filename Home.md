@@ -1,6 +1,12 @@
 Bienvenidos a la wiki del proyecto ProjectZero! -TFG-
 
 # Tabla de contenidos
+- [Planificación](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Planificaci%C3%B3n#planificaci%C3%B3n)
+  - [Estuctura de la planificación](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Planificaci%C3%B3n#esctuctura-de-la-planificaci%C3%B3n)
+    - [Fase1](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Planificaci%C3%B3n#fase1)
+    - [Fase2](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Planificaci%C3%B3n#fase2)
+    - [Fase3](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Planificaci%C3%B3n#fase3)
+    - [Fase4](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Planificaci%C3%B3n#fase4)
 - [Instalación](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#instalaci%C3%B3n)
   - [Prerequisitos](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#prerequisitos)
   - [Configuración del Master](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#configuraci%C3%B3n-del-master)
