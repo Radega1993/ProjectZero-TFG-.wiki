@@ -158,11 +158,10 @@ kubectl get nodes
 kubectl get pods -all-namespaces
 ```
 
-A continuación, desplegamos la red de [flannel](https://github.com/coreos/flannel) en el clúster de kubernetes con:
+A continuación, desplegamos la red de [calico](https://docs.projectcalico.org/v3.9/getting-started/kubernetes/) en el clúster de kubernetes con:
 ``` bash
-kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+kubectl apply -f https://docs.projectcalico.org/v3.9/manifests/calico.yaml
 ```
-Esto lo hacemos para que se encargue de las redes. Ejecuta un pequeño agente binario llamado flanneld en cada host, y se responsabiliza de asignar una concesión de subred a cada host desde un espacio de direcciones preconfigurado más grande. Flannel usa la API de Kubernetes o etcd directamente para almacenar la configuración de red, las subredes asignadas y cualquier dato auxiliar (como la IP pública del host).
 
 
 ## Configuración de los Workers
