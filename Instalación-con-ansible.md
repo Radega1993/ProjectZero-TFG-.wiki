@@ -64,14 +64,46 @@ systemctl restart network.service
 
 ### Configurar cluster
 
-Definimos el nombre del host a "Master"
+## Instalar ansible
+Instalamos ansible en el master es tan sencillo como usar un yum
 ``` bash
-hostnamectl set-hostname 'Master'
+yum install ansible
+```
+Creamos un usuario ansible
+``` bash
+useradd ansible
+```
+
+luego accedemos a cada host y realizamos el mismo proceso pero introduciendo una contraseña
+``` bash
+ssh worker1
+useradd ansible
+passwd ansible
 ```
 
 ### Intercambio de claves
+Desde el master, logueamos con el usuario ansible y creamos una key de ssh
+``` bash
+sudo su - ansible
+ssh-keygen
+```
+Ahora copiamos la key creada en el worker
+```bash
+ssh-copy-id worker1
+```
+A partir de ahora podemos acceder al host sin usar la password creada anteriormente.
 
-### Instalar ansible
+Vamos a dar permisos al usuario ansible para que pueda instalar programas en las maquinas.
+Para ello modificaremos el fichero /ets/sudoers
+```bash
+vi /ets/sudoers
+```
+Añadimos la línea en el fichero.
+```bash
+## Same thing without a password
+# %wheel        ALL=(ALL)       NOPASSWD: ALL
+ansible         ALL=(ALL)       NOPASSWD: ALL
+```
 
 ### Ejecutar playbook
 
