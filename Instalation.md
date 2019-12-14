@@ -90,7 +90,7 @@ cat <<EOF > /etc/yum.repos.d/kubernetes.repo
 > EOF
 ```  
 Actualizamos el servidor
-````bash
+``` bash
 yum update
 ```
 
