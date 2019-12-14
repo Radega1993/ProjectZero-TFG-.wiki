@@ -63,11 +63,6 @@ systemctl restart network.service
 
 ### Configurar cluster
 
-Definimos el nombre del host a "Master"
-``` bash
-hostnamectl set-hostname 'Master'
-```
-
 Añadir los nodos al /etc/hosts para que se vean entre ellas:
 ``` bash
 vi /etc/hosts
@@ -78,33 +73,6 @@ Los añadimos:
 10.0.2.4 Master
 10.0.2.5 Worker1
 10.0.2.6 Worker2
-```
-
-Deshabilitamos SELinux
-``` bash
-setenforce 0
-sed -i --follow-symlinks 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/sysconfig/selinux
-```
-
-Abrimos los puertos necesarios y habilitamos el módulo br_netfilter
-``` bash
-firewall-cmd --permanent --add-port=6443/tcp
-firewall-cmd --permanent --add-port=2379-2380/tcp
-firewall-cmd --permanent --add-port=10250/tcp
-firewall-cmd --permanent --add-port=10251/tcp
-firewall-cmd --permanent --add-port=10252/tcp
-firewall-cmd --permanent --add-port=10255/tcp
-firewall-cmd --reload
-modprobe br_netfilter
-echo '1' > /proc/sys/net/bridge/bridge-nf-call-iptables
-```
-
-Deshabilitamos swap
-
-Comentar la última línea.
-``` bash
-swapoff -a
-vi /etc/fstab
 ```
 
 ## Instalamos Docker y kubernetes
@@ -121,24 +89,39 @@ cat <<EOF > /etc/yum.repos.d/kubernetes.repo
 >         https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
 > EOF
 ```  
+Actualizamos el servidor
+````bash
+yum update
+```
+
+Ponemos el SELinux en modo permissive, también lo podemos deshabilitar
+``` bash
+setenforce 0
+sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+```
+
 Instalamos kubernetes y docker
 ``` bash
-yum install kubeadm docker -y
+yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes docker -y
 ```
 
 Iniciamos y habilitamos los servicios kubectl y Docker
 ``` bash
 systemctl restart docker && systemctl enable docker
-systemctl  restart kubelet && systemctl enable kubelet
+systemctl enable --now kubelet
 ```
 
+Deshabilitamos swap
+``` bash
+swapoff -a
+```
 ### Iniciamos Kubernetes master
 Para iniciar ejecutamos:
 ``` bash
-kubeadm init --apiserver-advertise-address 10.0.2.4 --pod-network-cidr=192.168.100.0/24
+kubeadm init --apiserver-advertise-address 10.0.2.4 --pod-network-cidr=192.168.0.0/24
 ```
 
-El resultado será lo sigiente:
+El resultado será parecido a lo siguiente:
 ![Result](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/clusterResult.png)
 
 De aquí nos interesan 3 cosas.
@@ -160,8 +143,10 @@ kubectl get pods -all-namespaces
 
 A continuación, desplegamos la red de [calico](https://docs.projectcalico.org/v3.9/getting-started/kubernetes/) en el clúster de kubernetes con:
 ``` bash
-kubectl apply -f https://docs.projectcalico.org/v3.9/manifests/calico.yaml
+kubectl apply -f https://docs.projectcalico.org/v3.8/manifests/calico.yaml
 ```
+
+y con esto ya tendríamos nuestro nodo master de k8s totalmente listo para funcionar
 
 
 ## Configuración de los Workers
