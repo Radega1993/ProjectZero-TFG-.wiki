@@ -112,8 +112,10 @@ systemctl enable --now kubelet
 ```
 
 Deshabilitamos swap
+comentar la última línea la última línea
 ``` bash
 swapoff -a
+vi /etc/fstab
 ```
 ### Iniciamos Kubernetes master
 Para iniciar ejecutamos:
