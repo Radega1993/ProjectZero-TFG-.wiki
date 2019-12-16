@@ -186,11 +186,6 @@ systemctl restart network.service
 
 ### Configurar clúster
 
-Definimos el nombre del host a "WorkerX" donde  es el número del worker
-``` bash
-hostnamectl set-hostname 'WorkerX'
-```
-
 Añadir los nodos al /etc/hosts para que se vean entre ellas:
 ``` bash
 vi /etc/hosts
@@ -255,4 +250,13 @@ Finalmente ponemos el comando que nos dio el Master
 ``` bash
 kubeadm join 10.0.2.4:6443 --token d84etj.8fifjubjk2w4ps1e \
     --discovery-token-ca-cert-hash sha256:9167fb24efbcf72188d05eab931499fa9911c368c29afb030dd87c8d3dc9e20e  
+```
+
+Al final, tendremos algo como esto si todo ha ido bien 
+``` bash 
+[root@Master ~]# kubectl get nodes
+NAME      STATUS     ROLES    AGE     VERSION
+master    Ready      master   3m24s   v1.17.0
+worker1   NotReady   <none>   8s      v1.17.0
+worker2   Ready      <none>   2m5s    v1.17.0
 ```
