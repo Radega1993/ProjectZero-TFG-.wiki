@@ -255,8 +255,8 @@ kubeadm join 10.0.2.4:6443 --token d84etj.8fifjubjk2w4ps1e \
 Al final, tendremos algo como esto si todo ha ido bien 
 ``` bash 
 [root@Master ~]# kubectl get nodes
-NAME      STATUS     ROLES    AGE     VERSION
-master    Ready      master   3m24s   v1.17.0
-worker1   NotReady   <none>   8s      v1.17.0
-worker2   Ready      <none>   2m5s    v1.17.0
+NAME      STATUS   ROLES    AGE     VERSION
+master    Ready    master   4m57s   v1.17.0
+worker1   Ready    <none>   101s    v1.17.0
+worker2   Ready    <none>   3m38s   v1.17.0
 ```
