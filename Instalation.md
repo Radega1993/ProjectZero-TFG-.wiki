@@ -155,6 +155,30 @@ kubectl apply -f https://docs.projectcalico.org/v3.8/manifests/calico.yaml
 
 y con esto ya tendríamos nuestro nodo master de k8s totalmente listo para funcionar
 
+# Istio
+Ahora vamos a instalar Istio
+Para ello descargamos y ejecutamos el script que nos descargara los ficheros de Istio.
+``` bash
+curl -L https://git.io/getLatestIstio | sh -
+```
+
+Después, definimos la variable de entorno PATH necesaria para la instalación desde el directorio donde hemos descargado Istio.
+``` bash
+export PATH=$PWD/bin:$PATH
+```
+Finalmente, accedemos a la carpeta y ejecutamos los kubectl de kubernetes para hacer el deploy de Istio en el cluster
+
+``` bash
+cd istio-1.4.2/
+cd install/kubernetes/
+kubectl apply -f .
+```
+
+Finalmente comprobamos que esta instalado y instalamos la demo que viene en el paquete.
+``` bash
+kubectl get pods -n istio-system
+istioctl manifest apply --set profile=demo
+```
 
 ## Configuración de los Workers
 
