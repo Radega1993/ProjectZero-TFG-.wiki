@@ -248,6 +248,6 @@ systemctl  restart kubelet && systemctl enable kubelet
 ### Añadimos worker al cluster
 Finalmente ponemos el comando que nos dio el Master
 ``` bash
-kubeadm join 10.0.2.4:6443 --token yr5cog.1w7bt5a2mmmu6zbv \
-    --discovery-token-ca-cert-hash sha256:20ea8d68d0d1c475d46d8013053744a2d908808fa53edb563ef9da6d7c2b5e26
+kubeadm join 10.0.2.4:6443 --token d84etj.8fifjubjk2w4ps1e \
+    --discovery-token-ca-cert-hash sha256:9167fb24efbcf72188d05eab931499fa9911c368c29afb030dd87c8d3dc9e20e  
 ```
