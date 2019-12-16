@@ -117,6 +117,11 @@ comentar la última línea la última línea
 swapoff -a
 vi /etc/fstab
 ```
+
+Deshabilitamos firewall
+``` bash
+systemctl disable firewalld --now
+```
 ### Iniciamos Kubernetes master
 Para iniciar ejecutamos:
 ``` bash
