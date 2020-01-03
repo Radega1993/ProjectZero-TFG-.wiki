@@ -161,15 +161,15 @@ Para ello descargamos y ejecutamos el script que nos descargara los ficheros de 
 ``` bash
 curl -L https://git.io/getLatestIstio | sh -
 ```
-
-Después, definimos la variable de entorno PATH necesaria para la instalación desde el directorio donde hemos descargado Istio.
-``` bash
-export PATH=$PWD/bin:$PATH
-```
 Finalmente, accedemos a la carpeta y ejecutamos los kubectl de kubernetes para hacer el deploy de Istio en el cluster
 
 ``` bash
 cd istio-1.4.2/
+```
+Después, definimos la variable de entorno PATH necesaria para la instalación desde el directorio donde hemos descargado Istio.
+
+``` bash
+export PATH=$PWD/bin:$PATH
 cd install/kubernetes/
 kubectl apply -f .
 ```
