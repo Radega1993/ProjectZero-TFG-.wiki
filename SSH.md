@@ -22,7 +22,7 @@ Puerto invitado: 22 (puerto ssh)
 ### Como acceder
 Accedemos creando un túnel de la siguiente manera:
 ``` bash
-ssh -p 2522 root@127.0.0.1
+ssh -D 8080 -p 2522 root@127.0.0.1
 ```
 
 ### Copiar ficheros
