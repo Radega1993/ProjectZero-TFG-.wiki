@@ -24,6 +24,8 @@ Accedemos creando un túnel de la siguiente manera:
 ``` bash
 ssh -D 8080 -p 2522 root@127.0.0.1
 ```
+Una vez creado este tunel, configuramos el proxy de nuestro navegador de la siguiente manera para obtener acceso via web a los servicios.
+![proxy](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/proxyBrowser.png)
 
 ### Copiar ficheros
 Para copiar ficheros al cluster:
