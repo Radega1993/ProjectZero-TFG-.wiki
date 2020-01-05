@@ -12,7 +12,7 @@ En este apartado vamos a ver la parte del enrutado. Gracias a Istio podemos enru
 Para este caso de uso utilizaremos una aplicación de rating de libros que viene dentro del paquete de istio.
 la aplicación y tiene la siguiente estructura:
 
-![book](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/bookreview.png)
+![book](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/casoDeUso/bookreview.png)
 
 Consiste en una serie de microservicios que se van llamando entre ellos para poder mostrar la información de una puntuación.
 
@@ -25,12 +25,16 @@ Para poder probar el enrutamiento, hemos de conocer 3 conceptos de istio.
 
 **VirtualService:** Son los enrutadores que que se encargan de dirigir el tráfico hacia el destino y que cumplan las reglas definidas en las destination rules.
 
-primero de todo vamos ha desplegar la aplicación de bookinfo
+Primero de todo vamos ha desplegar la aplicación de bookinfo
 ``` bash
 kubectl apply -f samples/bookinfo/platform/kube/bookinfo.yaml
 ```
-
-para acceder a la app via web accederemos con port forwarding
+Una vez desplegada , creamos una gateway para hacerla accesible.
 ``` bash
-kubectl port-forward productpage-v1-596598f447-kd82f 20004:20004
+kubectl apply -f samples/bookinfo/networking/bookinfo-gateway.yaml
 ```
+
+En este punto tenemos nuestra applicacion en funcionamiento a partir de la ip de istio-gateway.
+ingresando http://10.0.2.14/productpage en el navegador, debemos ver lo siguiente:
+
+![principal](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/casoDeUso/principal.png)
