@@ -29,3 +29,8 @@ primero de todo vamos ha desplegar la aplicación de bookinfo
 ``` bash
 kubectl apply -f samples/bookinfo/platform/kube/bookinfo.yaml
 ```
+
+para acceder a la app via web accederemos con port forwarding
+``` bash
+kubectl port-forward productpage-v1-596598f447-kd82f 20004:20004
+```
