@@ -38,3 +38,68 @@ En este punto tenemos nuestra applicacion en funcionamiento a partir de la ip de
 ingresando http://10.0.2.14/productpage en el navegador, debemos ver lo siguiente:
 
 ![principal](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/casoDeUso/principal.png)
+
+## subset
+Dentro de las DestinationRules definiremos los subsets de la siguiente manera:
+``` bash
+subset:
+- labels:
+    version: <version del microservicio>
+  name: <nombre del microservicio>
+- labels:
+    version: <version del microservicio2>
+  name: <nombre del microservicio2>
+...
+```
+Para nuestro primer caso de uso utilizaremos los ficheros de la ruta "ProjectZero-TFG-/istio/istio-1.4.2/samples/bookinfo/networking/"
+
+Primero de todo en el fichero virtual-service-all-v1.yaml que contiene la siguiente estructura.
+``` bash
+ 
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: <nombre del microservicio>
+spec:
+  hosts:
+  - <nombre del microservicio>
+  http:
+  - route:
+    - destination:
+        host: <nombre del microservicio>
+        subset: v1
+```
+Lo duplicaremos por cada destinationRule que tengamos y le diremos que todo vaya al subset V1, es decir, al servicio v1 que son las reviews sin estrellas.
+Si aplicamos el manifest
+``` bash
+kubectl apply -f samples/bookinfo/networking/virtual-service-all-v1.yaml
+```
+Con esta funcionalidad, podemos desplegar aplicaciones o nuevas funcionalidades de una aplicación pero limitar todo el trafico o hacer que todo el trafico vaya a esa nueva funcionalidad o podemos mostrar diferentes versiones para diferentes usuarios
+``` bash 
+kubectl apply -f samples/bookinfo/networking/virtual-service-reviews-jason-v2-v3.yaml
+```
+En el yaml:
+``` bash 
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: reviews
+spec:
+  hosts:
+  - reviews
+  http:
+  - match:
+    - headers:
+        end-user:
+          exact: jason
+    route:
+    - destination:
+        host: reviews
+        subset: v2
+  - route:
+    - destination:
+        host: reviews
+        subset: v3
+```
+en este caso podemos ver que comprueba en el header el usuario logueado.
+si el usuario en "jason" muestra la versión 2 (estrellas negras) si no estas logueado muestras la versión 3(estrellas rojas)
