@@ -2,6 +2,7 @@
 
 - [Diagrama de red](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#diagrama-de-red)
     - [Tabla de nodos](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#tabla-de-nodos)
+    - [LoadBalancer](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Red#loadbalancer)
 
 # Red
 https://docs.projectcalico.org/v3.9/getting-started/kubernetes/
