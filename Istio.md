@@ -25,4 +25,7 @@ Para poder probar el enrutamiento, hemos de conocer 3 conceptos de istio.
 
 **VirtualService:** Son los enrutadores que que se encargan de dirigir el tráfico hacia el destino y que cumplan las reglas definidas en las destination rules.
 
-Con 
+primero de todo vamos ha desplegar la aplicación de bookinfo
+``` bash
+kubectl apply -f samples/bookinfo/platform/kube/bookinfo.yaml
+```
