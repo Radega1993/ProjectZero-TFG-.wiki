@@ -6,6 +6,7 @@
     - [Configurar cluster](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#configurar-cluster)
     - [Instalamos Docker y kubernetes](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#instalamos-docker-y-kubernetes)
     - [Iniciamos Kubernetes master](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#iniciamos-Kubernetes-master)
+    - [Istio](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#istio)
 - [Configuración de los Workers](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#configuraci%C3%B3n-de-los-workers)
     - [Configurar red](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#configurar-red-1)
     - [Configurar cluster](https://github.com/Radega1993/ProjectZero-TFG-/wiki/Instalation#configurar-cl%C3%BAster)
