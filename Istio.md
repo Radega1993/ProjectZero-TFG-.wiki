@@ -19,6 +19,7 @@ Consiste en una serie de microservicios que se van llamando entre ellos para pod
 La parte con la que haremos las pruebas será con las 3 reviews donde la V1 solo mostrará comentarios, la V2 mostrará estrellas en negro y la V3 mostrará estrellas en rojo.
 
 Para poder probar el enrutamiento, hemos de conocer 3 conceptos de istio.
+
 **Subset:** Seria mas o menos como un grupo o namespace, es un subconjunto de pods de un mismo servicio.
 
 **DestinationRule:** Son las reglas que tiene que cumplir el tráfico enrutado. 
