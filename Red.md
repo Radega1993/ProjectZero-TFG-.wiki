@@ -8,7 +8,7 @@
 https://docs.projectcalico.org/v3.9/getting-started/kubernetes/
 ## Diagrama de red
 
-Diagrama básico de red con el Master y los Workers con su Hostname y IP
+Diagrama básico de red con el Máster y los Workers con su Hostname y IP
 
 ![Diagram1](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/redV1.png)
 
@@ -26,10 +26,10 @@ A continuación una tabla con los nodos y sus respectivas IPs.
 
 ## LoadBalancer
 
-En la plataforma, vamos a desplegar metallb como balanceador de carga.
-Este se encargara de asignar una ip cuando expongamos un servicio y así conseguir que este sea accesible desde fuera del cluster.
+En la plataforma, vamos a desplegar Metallb como balanceador de carga.
+Este se encargará de asignar una IP cuando expongamos un servicio y así conseguir que este sea accesible desde fuera del cluster.
 
-Desplegamos este LB porque kubernetes por defecto no implementa ni ofrece ninguna solución de LB de red para clusters hechos desde 0. Plataformas como Amazon o Google ya lo traen en sus soluciones y esto no seria necesario.
+Desplegamos este LB porque kubernetes por defecto no implementa ni ofrece ninguna solución de LB de red para clusters hechos desde 0. Plataformas como Amazon o Google ya lo traen en sus soluciones y esto no sería necesario.
 
 
 **MetalLB**
@@ -40,7 +40,7 @@ Desplegamos este LB porque kubernetes por defecto no implementa ni ofrece ningun
 - metallb-system/speaker: un daemonset (tipo de pod que se despliega en todos los nodos del cluster) que se encarga de hablar con los protocolos para hacer posible llegar a los servicios-
 - Service accounts: le da los permisos RBAC necesarios a los componentes anteriores para realizar sus funciones.
 
-Para desplegarlos solo hace falta aplicar el maifiesto que metallb te proporciona.
+Para desplegarlos solo hace falta aplicar el manifiesto que Metallb te proporciona.
 ``` bash 
 kubectl apply -f https://raw.githubusercontent.com/google/metallb/v0.8.3/manifests/metallb.yaml
 ```
@@ -61,4 +61,4 @@ data:
       addresses:
       - 10.0.2.10-10.0.2.100
 ```
-Si exponemos un servicio antes de desplegar el LB se queda en pending la external IP i solo es accesible por node port.
+Si exponemos un servicio antes de desplegar el LB se queda en pending la external IP y solo es accesible por node port.
