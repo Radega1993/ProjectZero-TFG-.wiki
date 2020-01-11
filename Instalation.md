@@ -18,23 +18,23 @@
 
 Primero de todo, vamos a instalar el cluster de 3 máquinas virtuales centos 7.
 
-La configuración de red de virtualbox sera:
+La configuración de red de virtualbox será:
 ![VirtualBox network](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/redVB.png)
 
 
-## Prerequisitos
+## Prerrequisitos
 mínimo 3 MV
 
-1 Master y 2 Workers
+1 Máster y 2 Workers
 
-Master (mínimo)
+Máster (mínimo)
 
 2 cores
 
 4GB de RAM
 
 
- ## Configuración del Master
+ ## Configuración del Máster
 
  ### Configurar red
 
@@ -95,7 +95,7 @@ Actualizamos el servidor
 yum update
 ```
 
-Ponemos el SELinux en modo permissive, también lo podemos deshabilitar
+Ponemos el SELinux en modo 'permissive', también lo podemos deshabilitar
 ``` bash
 setenforce 0
 sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
@@ -162,7 +162,7 @@ Para ello descargamos y ejecutamos el script que nos descargara los ficheros de 
 ``` bash
 curl -L https://git.io/getLatestIstio | sh -
 ```
-Finalmente, accedemos a la carpeta y ejecutamos los kubectl de kubernetes para hacer el deploy de Istio en el cluster
+Finalmente, accedemos a la carpeta y ejecutamos los kubectl de kubernetes para hacer el despliegue de Istio en el cluster
 
 ``` bash
 cd istio-1.4.2/
@@ -175,7 +175,7 @@ cd install/kubernetes/
 kubectl apply -f .
 ```
 
-Finalmente comprobamos que esta instalado y instalamos la demo que viene en el paquete.
+Finalmente comprobamos que está instalado y instalamos la demo que viene en el paquete.
 ``` bash
 kubectl get pods -n istio-system
 istioctl manifest apply --set profile=demo
