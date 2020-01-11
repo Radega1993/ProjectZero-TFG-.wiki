@@ -9,7 +9,7 @@
 Para acceder al Máster por ssh tenemos que configurar el port forwarding de la red ya que la IP de las MV son privadas asignadas por Virtualbox como servidor DHCP.
 - Vamos a la configuración de VirtualBox
 - Apartado de "Red"
-- Entramos en nuestra red Nat
+- Entramos en nuestra red NAT
 - clicamos en "Reenvío de Puertos"
 - creamos la regla ssh con los campos
 Nombre: ssh
