@@ -29,7 +29,7 @@ En esta primera fase realizaremos toda la parte de planificación, documentació
 ### Fase2
 ![fase2](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/planificaci%C3%B3n/fase2.png)
 
-En esta segunda fase y la mas larga del proyecto consistirá en crear toda la plataforma en la cual haremos todos los casos de uso y todas las pruebas de funcionamiento.
+En esta segunda fase y la más larga del proyecto consistirá en crear toda la plataforma en la cual haremos todos los casos de uso y todas las pruebas de funcionamiento.
 
 | Name          | Time           | Priority  |
 | ------------- |:-------------:| ----------:|
@@ -42,7 +42,7 @@ En esta segunda fase y la mas larga del proyecto consistirá en crear toda la pl
 ### Fase3
 ![fase3](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/planificaci%C3%B3n/fase3.png)
 
-A partir de esta fase, ya nos dedicamos a ampliar el caso de uso inicial y el objetivo es llegar lo mas lejos posible en el tiempo que disponemos para llegar al nivel de granularidad mas pequeño sobre el uso de Istio y Kubernetes.
+A partir de esta fase, ya nos dedicamos a ampliar el caso de uso inicial y el objetivo es llegar lo más lejos posible en el tiempo que disponemos para llegar al nivel de granularidad más pequeño sobre el uso de Istio y Kubernetes.
 
 | Name          | Time           | Priority  |
 | ------------- |:-------------:| ----------:|
@@ -53,7 +53,7 @@ A partir de esta fase, ya nos dedicamos a ampliar el caso de uso inicial y el ob
 ### Fase4
 ![fase1](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/planificaci%C3%B3n/fase4.png)
 
-Finalmente esta ultima parte del proyecto intentaremos rizar el rizo y recrear todo lo hecho hasta ahora en un segundo Clúster y interceptarlos para ver el potencial de Istio.
+Finalmente esta última parte del proyecto intentaremos rizar el rizo y recrear todo lo hecho hasta ahora en un segundo cluster e interceptarlos para ver el potencial de Istio.
 
 | Name          | Time           | Priority  |
 | ------------- |:-------------:| ----------:|
