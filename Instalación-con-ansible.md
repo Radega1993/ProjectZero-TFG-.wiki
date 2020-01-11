@@ -14,22 +14,22 @@
 
 
 
-# Instalación con ansible
+# Instalación con Ansible
 
 Primero de todo, vamos a instalar el cluster de 3 máquinas virtuales centos 7.
 
-La configuración de red de virtualbox sera:
+La configuración de red de virtualbox será: 
 ![VirtualBox network](https://github.com/Radega1993/ProjectZero-TFG-/blob/master/images/redVB.png)
 
 
 ## Prerequisitos
-mínimo 3 MV
+Mínimo 3 MV
 
-1 Master y 2 Workers
+1 Máster y 2 Workers
 
 Master (mínimo)
 
-2 cores
+2 Cores
 
 4GB de RAM
 
@@ -65,16 +65,16 @@ systemctl restart network.service
 ### Configurar cluster
 
 ## Instalar ansible
-Instalamos ansible en el master es tan sencillo como usar un yum
+Instalamos Ansible en el máster es tan sencillo como usar un yum
 ``` bash
 yum install ansible
 ```
-Creamos un usuario ansible
+Creamos un usuario Ansible
 ``` bash
 useradd ansible
 ```
 
-luego accedemos a cada host y realizamos el mismo proceso pero introduciendo una contraseña
+luego accedemos a cada host y realizamos el mismo proceso, pero introduciendo una contraseña
 ``` bash
 ssh worker1
 useradd ansible
@@ -82,7 +82,7 @@ passwd ansible
 ```
 
 ### Intercambio de claves
-Desde el master, logueamos con el usuario ansible y creamos una key de ssh
+Desde el máster, logueamos con el usuario ansible y creamos una key de ssh
 ``` bash
 sudo su - ansible
 ssh-keygen
@@ -94,7 +94,7 @@ ssh-copy-id worker1
 A partir de ahora podemos acceder al host sin usar la password creada anteriormente.
 
 Vamos a dar permisos al usuario ansible para que pueda instalar programas en las maquinas.
-Para ello modificaremos el fichero /ets/sudoers
+Para ello modificaremos el fichero '/ets/sudoers'
 ```bash
 vi /ets/sudoers
 ```
@@ -113,9 +113,9 @@ ansible         ALL=(ALL)       NOPASSWD: ALL
 
  ### Configurar red
 
-Primero vamos a configurar la red
+Primero, vamos a configurar la red
 
-Para ello definimos la IP estática y las demás configuraciones:
+Para ello, definimos la IP estática y las demás configuraciones:
 
 ``` bash
 vi /etc/sysconfig/network-scripts/ifcfg-enp0s3
