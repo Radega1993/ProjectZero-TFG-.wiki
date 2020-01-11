@@ -1,16 +1,16 @@
 En el cluster tenemos desplegados actualmente los siguientes servicios:
 
-kilia Gráficos pod
+Kiali Gráficos pod
 ``` bash 
 istioctl dashboard kiali &
 ```
 
-grafana Gráficos pod
+Grafana Gráficos pod
 ``` bash 
 istioctl dashboard grafana &
 ```
 
-prometheus metrics pod
+Prometheus metrics pod
 ``` bash 
 istioctl dashboard prometheus &
 ```
